@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- 1. CHA: kế thừa cấu hình chuẩn của Spring Boot, đã chốt sẵn phiên bản của hàng trăm thư viện -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.16</version>
+		<relativePath/>
+	</parent>
+
+	<!-- 2. "TỌA ĐỘ" của project em: tên tổ chức + tên project + phiên bản -->
+	<groupId>com.hung</groupId>
+	<artifactId>thuvien</artifactId>
+	<version>0.0.1-SNAPSHOT</version>      <!-- SNAPSHOT = đang phát triển -->
+	<name>thuvien</name>
+
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+
+	<!-- 3. DANH SÁCH ĐI CHỢ: không ghi version, vì "cha" đã quyết định -->
+	<dependencies>
+		<!-- Combo làm web: Spring MVC + Tomcat nhúng + Jackson (đổi object thành JSON) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<!-- Tự khởi động lại ứng dụng khi em sửa code. Chỉ dùng lúc phát triển -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Bộ thư viện để viết test (JUnit, Mockito...). Chỉ dùng khi chạy test -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<!-- 4. Plugin giúp đóng gói thành 1 file .jar chạy được -->
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>

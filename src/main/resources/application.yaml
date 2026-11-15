@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: thuvien
+
+server:
+  port: 8081
