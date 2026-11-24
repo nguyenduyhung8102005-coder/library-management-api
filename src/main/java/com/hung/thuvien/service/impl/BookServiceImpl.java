@@ -1,6 +1,6 @@
 package com.hung.thuvien.service.impl;
 
-import com.hung.thuvien.Exception.BookNotFoundException;
+import com.hung.thuvien.exception.BookNotFoundException;
 import com.hung.thuvien.dto.request.BookRequest;
 import com.hung.thuvien.dto.response.BookResponse;
 import com.hung.thuvien.model.Book;
@@ -28,13 +28,7 @@ public class BookServiceImpl implements BookService {
     @Override
     public BookResponse getById(Long id) {
         Book book = findById(id);
-        BookResponse bookResponse = new BookResponse();
-        bookResponse.setId(book.getId());
-        bookResponse.setTitle(book.getTitle());
-        bookResponse.setAuthor(book.getAuthor());
-        bookResponse.setPages(book.getPages());
-        bookResponse.setCreatedAt(book.getCreatedAt());
-        return bookResponse;
+        return BookResponse.from(book);
     }
 
     @Override
@@ -66,16 +60,6 @@ public class BookServiceImpl implements BookService {
     }
     private Book findById(Long id){
         return bookRepository.finById(id).orElseThrow(() -> new BookNotFoundException(id));
-    }
-
-    public static BookResponse from(Book book) {
-        BookResponse response = new BookResponse();
-        response.setId(book.getId());
-        response.setTitle(book.getTitle());
-        response.setAuthor(book.getAuthor());
-        response.setPages(book.getPages());
-        response.setCreatedAt(book.getCreatedAt());
-        return response;
     }
 
 }

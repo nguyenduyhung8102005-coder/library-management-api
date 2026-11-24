@@ -1,4 +1,4 @@
-package com.hung.thuvien.Exception;
+package com.hung.thuvien.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

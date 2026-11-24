@@ -10,6 +10,6 @@ public interface BookRepository {
     List<Book> findAll();
     Optional<Book> finById(Long id);
     Book save(Book req);
-    Boolean existById(Long id);
+    boolean existById(Long id);
     void deleteById(Long id);
 }

@@ -1,8 +1,9 @@
 package com.hung.thuvien.repository.impl;
 
-import com.hung.thuvien.dto.request.BookRequest;
+
 import com.hung.thuvien.model.Book;
 import com.hung.thuvien.repository.BookRepository;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+@Repository
 public class InMemoryBookRepository implements BookRepository {
     private final Map<Long, Book> store = new ConcurrentHashMap<>();
     private final AtomicLong idGenerator = new AtomicLong(0);
@@ -49,7 +51,7 @@ public class InMemoryBookRepository implements BookRepository {
 
 
     @Override
-    public Boolean existById(Long id) {
+    public boolean existById(Long id) {
         return store.containsKey(id);
     }
 

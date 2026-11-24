@@ -4,6 +4,7 @@ package com.hung.thuvien.controller;
 import com.hung.thuvien.dto.request.BookRequest;
 import com.hung.thuvien.dto.response.BookResponse;
 import com.hung.thuvien.service.BookService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,10 +13,10 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/books")
+@RequestMapping("/api/v1/books")
 @RequiredArgsConstructor
 public class BookController {
-    public final BookService bookService;
+    private final BookService bookService;
 
     @GetMapping("/")
     public List<BookResponse> getAll(@RequestParam(required = false) String author) {
@@ -28,13 +29,13 @@ public class BookController {
     }
 
     @PostMapping("/create")
-    public BookResponse createBook(@RequestBody BookRequest book){
+    public BookResponse createBook(@Valid @RequestBody BookRequest book){
         BookResponse bookResponse = bookService.save(book);
         return bookResponse;
     }
 
     @PutMapping("/{id}")
-    public BookResponse update(@PathVariable Long id, @RequestBody BookRequest request) {
+    public BookResponse update(@PathVariable Long id, @Valid @RequestBody BookRequest request) {
         return bookService.update(id, request);
     }
 
