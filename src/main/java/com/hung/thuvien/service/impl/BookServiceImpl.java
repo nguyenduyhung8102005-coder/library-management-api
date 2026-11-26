@@ -3,6 +3,7 @@ package com.hung.thuvien.service.impl;
 import com.hung.thuvien.exception.BookNotFoundException;
 import com.hung.thuvien.dto.request.BookRequest;
 import com.hung.thuvien.dto.response.BookResponse;
+import com.hung.thuvien.exception.DuplicateBookException;
 import com.hung.thuvien.model.Book;
 import com.hung.thuvien.repository.BookRepository;
 import com.hung.thuvien.service.BookService;
@@ -33,6 +34,9 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public BookResponse save(BookRequest req) {
+        if(isDuplicate(req.getTitle(), req.getAuthor(), null)){
+            throw new DuplicateBookException(req.getTitle(), req.getAuthor());
+        }
         Book book = new Book();
         book.setTitle(req.getTitle());
         book.setPages(req.getPages());
@@ -44,6 +48,9 @@ public class BookServiceImpl implements BookService {
     @Override
     public BookResponse update(Long id,BookRequest req) {
         Book book = findById(id);
+        if(isDuplicate(req.getTitle(), req.getAuthor(), id)){
+            throw new DuplicateBookException(req.getTitle(), req.getAuthor());
+        }
         book.setTitle(req.getTitle());
         book.setAuthor(req.getAuthor());
         book.setPages(req.getPages());
@@ -60,6 +67,19 @@ public class BookServiceImpl implements BookService {
     }
     private Book findById(Long id){
         return bookRepository.finById(id).orElseThrow(() -> new BookNotFoundException(id));
+    }
+
+    //hàm chuẩn hoá
+    private String normalize(String s) {
+        return s == null ? "" : s.trim().toLowerCase();
+    }
+    private boolean isDuplicate(String title, String author, Long excludeId) {
+        String t = normalize(title);
+        String a = normalize(author);
+        return bookRepository.findAll().stream()
+                .filter(b -> excludeId == null || !b.getId().equals(excludeId))   // bỏ qua chính nó
+                .anyMatch(b -> normalize(b.getTitle()).equals(t)
+                        && normalize(b.getAuthor()).equals(a));               // gặp 1 cuốn trùng là dừng, trả true
     }
 
 }

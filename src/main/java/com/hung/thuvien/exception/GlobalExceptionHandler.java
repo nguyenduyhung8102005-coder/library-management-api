@@ -1,7 +1,6 @@
 package com.hung.thuvien.exception;
 
 import com.hung.thuvien.dto.response.ErrorResponse;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -67,6 +66,13 @@ public class GlobalExceptionHandler {
         log.error("Lỗi không mong muốn tại {}", req.getRequestURI(), ex);   // chi tiết ghi vào LOG phía server
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Đã có lỗi xảy ra, vui lòng thử lại sau", req, null);
     }
+
+    //409: Xử lý Duplicate
+    @ExceptionHandler(DuplicateBookException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicate(DuplicateBookException ex, HttpServletRequest req){
+        return build(HttpStatus.CONFLICT, ex.getMessage(),req, null);
+    }
+
     public ResponseEntity<ErrorResponse> build(HttpStatus status, String message, HttpServletRequest req, Map<String, String> fieldErrors){
         ErrorResponse body = ErrorResponse.builder()
                 .timestamp(LocalDateTime.now())
